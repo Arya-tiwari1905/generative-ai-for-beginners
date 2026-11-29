@@ -79,6 +79,64 @@ Construct, from Proof-of-Concept(POC) until large scale applications with Prompt
 
 ![LLMOps with PromptFlow](./images/06-llm-promptflow.png?WT.mc_id=academic-105485-koreyst)
 
+## Applied Lab: Validating Local Server-Launch Configurations (Simulation)
+
+In the **Operationalizing** and **Management** stages of the Generative AI application lifecycle, teams must enforce strict configuration boundaries and protect credentials before starting any local or hosted model server.
+
+- **Implementation**: [example.py](./applied-labs/r40-t056/example.py)
+- **Unit Tests**: [test_example.py](./applied-labs/r40-t056/test_example.py)
+- **Prerequisite**: Python 3.9+ (standard library only; no model download, paid provider, GPU, or physical device required)
+
+> **Simulation / Dry-Run Note**: This lab validates a local JSON configuration fixture in memory and produces a redacted report (`"launched": false`) without spawning a subprocess or contacting any live service. Its simplifications stop at schema validation and key redaction; real deployments still require process supervision, secret managers, and runtime health checks.
+
+### Exact Invocation
+
+```bash
+python3 14-the-generative-ai-application-lifecycle/applied-labs/r40-t056/example.py
+```
+
+Run the unit tests:
+
+```bash
+python3 -m unittest discover -s 14-the-generative-ai-application-lifecycle/applied-labs/r40-t056 -p "test_*.py" -v
+```
+
+### Default Fixture
+
+```json
+{
+  "command": "python3",
+  "args": ["-m", "http.server", "8080"],
+  "env": {
+    "LOCAL_MODEL_ENDPOINT": "http://127.0.0.1:8080/v1",
+    "MODEL_API_KEY": "demo-secret-key-not-real"
+  }
+}
+```
+
+### Expected Output
+
+```json
+{
+  "status": "valid",
+  "launched": false,
+  "command": "python3",
+  "args": [
+    "-m",
+    "http.server",
+    "8080"
+  ],
+  "env": {
+    "LOCAL_MODEL_ENDPOINT": "***REDACTED***",
+    "MODEL_API_KEY": "***REDACTED***"
+  },
+  "env_keys": [
+    "LOCAL_MODEL_ENDPOINT",
+    "MODEL_API_KEY"
+  ]
+}
+```
+
 ## Great! Continue your Learning!
 
 Amazing, now learn more about how we structure an application to use the concepts with the [Contoso Chat App](https://nitya.github.io/contoso-chat/?WT.mc_id=academic-105485-koreyst), to check how Cloud Advocacy adds those concepts in demonstrations. For more content, check our [Ignite breakout session!
