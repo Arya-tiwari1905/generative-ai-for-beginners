@@ -83,11 +83,12 @@ Construct, from Proof-of-Concept(POC) until large scale applications with Prompt
 
 In the **Operationalizing** and **Management** stages of the Generative AI application lifecycle, teams must enforce strict configuration boundaries and protect credentials before starting any local or hosted model server.
 
+- **Lab Guide**: [r40-t056/README.md](./applied-labs/r40-t056/README.md)
 - **Implementation**: [example.py](./applied-labs/r40-t056/example.py)
 - **Unit Tests**: [test_example.py](./applied-labs/r40-t056/test_example.py)
 - **Prerequisite**: Python 3.9+ (standard library only; no model download, paid provider, GPU, or physical device required)
 
-> **Simulation / Dry-Run Note**: This lab validates a local JSON configuration fixture in memory and produces a redacted report (`"launched": false`) without spawning a subprocess or contacting any live service. Its simplifications stop at schema validation and key redaction; real deployments still require process supervision, secret managers, and runtime health checks.
+> **Simulation / Mock Note**: This lab is a local dry-run simulation using mock configuration values. It validates a JSON launch record (`command`, `args` array, and explicitly named `env_keys` matched against `env`) in memory and produces a redacted report (`"launched": false`) without spawning a subprocess or contacting any live service.
 
 ### Exact Invocation
 
@@ -107,6 +108,7 @@ python3 -m unittest discover -s 14-the-generative-ai-application-lifecycle/appli
 {
   "command": "python3",
   "args": ["-m", "http.server", "8080"],
+  "env_keys": ["LOCAL_MODEL_ENDPOINT", "MODEL_API_KEY"],
   "env": {
     "LOCAL_MODEL_ENDPOINT": "http://127.0.0.1:8080/v1",
     "MODEL_API_KEY": "demo-secret-key-not-real"
